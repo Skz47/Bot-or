@@ -1,0 +1,18 @@
+name: Alertes XAUUSD
+
+on:
+  schedule:
+    - cron: "5 * * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  alerte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bot.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TWELVE_API_KEY: ${{ secrets.TWELVE_API_KEY }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' }}
